@@ -1,28 +1,56 @@
-import React from "react";
+import React, { useState } from "react";
+import TodosInput from "./TodosInput";
+import TodosList from "./TodosList";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+    // Estados
+    const [tasks, setTasks] = useState([]);
+    const [inputValue, setInputValue] = useState("");
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+    //Funcion para escribir el input
+    const handleChange = (event) => {
+        setInputValue(event.target.value);
+    };
+
+    // Función para agregar tarea
+    const addTask = () => {
+        if (inputValue.trim() === "") {
+            return;
+        }
+        const newTask = {
+            id: Date.now(),
+            text: inputValue
+        };
+        setTasks([...tasks, newTask]);
+        setInputValue("");
+    };
+
+    // Función para eliminar tarea
+    const deleteTask = (id) => {
+        const filteredTasks = tasks.filter((task) => task.id !== id);
+        setTasks(filteredTasks);
+    };
+
+    return (
+        <div className="container mt-5" style={{maxWidth: '600px'}}>
+            <h1 className="text-center todos-title">toDos</h1>
+            
+            <TodosInput 
+                inputValue={inputValue}
+                handleChange={handleChange}
+                addTask={addTask}
+            />
+            
+            <TodosList 
+                tasks={tasks}
+                deleteTask={deleteTask}
+            />
+            
+            <p className="text-muted mt-2">
+                {tasks.length} {tasks.length === 1 ? "item" : "items"} left
+            </p>
+        </div>
+    );
 };
 
 export default Home;
